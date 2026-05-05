@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .header-links a {
+            color: rgba(0, 0, 0, 0.87);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .header-links a:hover {
+            text-decoration: underline;
+            color: rgba(0, 0, 0, 0.87);
+        }
+
+        .profile-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .logo-text {
+            font-size: 92px;
+            font-weight: 400;
+            color: #4285f4;
+            letter-spacing: -3px;
+            font-family: 'Google Sans', Roboto, sans-serif;
+        }
+
+        .google-g {
+            color: #4285f4;
+        }
+
+        .google-o1 {
+            color: #ea4335;
+        }
+
+        .google-o2 {
+            color: #fbbc04;
+        }
+
+        .google-g2 {
+            color: #34a853;
+        }
+
+        .google-l {
+            color: #4285f4;
+        }
+
+        .google-e {
+            color: #ea4335;
+        }
+
+        /* Search Box */
+        .search-container {
+            width: 100%;
+            max-width: 584px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #dadce0;
+            border-radius: 24px;
+            padding: 10px 16px;
+            background-color: #fff;
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.08);
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .search-box:hover {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+            border-color: #dadce0;
+        }
+
+        .search-box:focus-within {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+            border-color: #dadce0;
+        }
+
+        .search-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            opacity: 0.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: transparent;
+            color: rgba(0, 0, 0, 0.87);
+            font-family: inherit;
+        }
+
+        .search-input::placeholder {
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        .voice-icon {
+            width: 20px;
+            height: 20px;
+            margin-left: 12px;
+            opacity: 0.5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+        }
+
+        .voice-icon:hover {
+            opacity: 0.7;
+        }
+
+        /* Buttons */
+        .buttons-container {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 24px;
+            cursor: pointer;
+            transition: box-shadow 0.2s, background-color 0.2s;
+            font-family: inherit;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f2f2f2;
+            padding: 15px 20px;
+            border-top: 1px solid #dadce0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-left {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-right {
+            display: flex;
+            gap: 25px;
+        }
+
+        footer a {
+            color: #70757a;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #4285f4;
+        }
+
+        /* Usuario Card - Esquina Inferior Izquierda */
+        .user-card {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #3c4043;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .logo-text {
+                font-size: 72px;
+            }
+
+            .search-container {
+                max-width: 100%;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .footer-left,
+            .footer-right {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .user-card {
+                bottom: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-links">
+            <a href="#gmail">Gmail</a>
+            <a href="#images">Imágenes</a>
+            <div class="profile-img">LS</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Logo -->
+        <div class="logo">
+            <div class="logo-text">
+                <span class="google-g">G</span><span class="google-o1">o</span><span class="google-o2">o</span><span class="google-g2">g</span><span class="google-l">l</span><span class="google-e">e</span>
+            </div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-container">
+            <div class="search-box">
+                <div class="search-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </div>
+                <input type="text" class="search-input" placeholder="">
+                <div class="voice-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v12a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons-container">
+            <button class="btn">Buscar con Google</button>
+            <button class="btn">Voy a tener suerte</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <a href="#about">Acerca de</a>
+                <a href="#advertising">Publicidad</a>
+                <a href="#business">Empresa</a>
+            </div>
+            <div class="footer-right">
+                <a href="#privacy">Privacidad</a>
+                <a href="#terms">Condiciones</a>
+                <a href="#settings">Configuración</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Usuario Card -->
+    <div class="user-card">
+        Luis Sauceda
+    </div>
+</body>
+</html>
+</link rel="stylesheet" href="main.css">
+
